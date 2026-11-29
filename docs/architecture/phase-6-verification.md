@@ -16,8 +16,12 @@ The target is the public `austinperrin/scaffolding` repository, with default bra
 Its verified configuration requires:
 
 - Pull requests and resolution of review conversations.
-- The four checks listed in the settings checklist, from the GitHub Actions
-  integration, with the branch up to date before merging.
+- Four checks at the time of review, from the GitHub Actions integration, with
+  the branch up to date before merging. The current
+  [settings checklist](repository-settings.md#required-pull-request-checks) lists
+  three checks after the Linux-only workflow change. Remove the obsolete macOS
+  requirement from the live ruleset before merging that change, then verify the
+  three remaining checks on its pull request.
 - Protection against branch deletion and force pushes, with no bypass actors.
 - Squash merging as the only allowed merge method.
 
