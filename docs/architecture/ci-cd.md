@@ -15,7 +15,8 @@ core suite on `ubuntu-24.04`. It runs for pull requests against
 any base branch, pushes to `main`, and manual dispatch where GitHub permits it.
 Unfiltered pull request bases support topic branches without adding
 branch-specific names. There are no path filters that could leave a
-required check waiting after an unrelated file change.
+required check waiting after an unrelated file change. A per-PR concurrency group
+cancels superseded runs; push and manual runs retain separate groups.
 
 Each job has a 15-minute timeout and runs on a fresh hosted runner. The workflow
 uses `contents: read` permissions and a pinned checkout action with persisted
@@ -40,7 +41,7 @@ permits ignored tool caches while rejecting ordinary source changes.
 
 Full history supports the documented Gitleaks scan scope. This job does not upload
 scan reports, publish packages, or require project secrets. It is defined for the
-same events as the core matrix. Separate scheduled scanning and PR-title
+same events as the core job. Separate scheduled scanning and PR-title
 workflows are described below. Verify execution in each target repository.
 
 ### Checkout Dependency Evaluation

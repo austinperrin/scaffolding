@@ -6,7 +6,8 @@
 
 Review automated update PRs, upstream releases, and security advisories for the
 dependencies used by the repository. Run this procedure when an update or
-advisory arrives and during regular maintenance review. The
+advisory arrives and at least monthly during maintenance review. Record the review
+date, findings, and any follow-up owner in a tracking issue or maintenance record. The
 [dependency standard](../standards/dependencies.md) owns evaluation, pinning,
 compatibility, and update-review requirements.
 
