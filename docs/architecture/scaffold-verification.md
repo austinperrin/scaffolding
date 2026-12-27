@@ -12,9 +12,10 @@ the [roadmap](../roadmap/milestone-0-repository-scaffolding.md) owns phase statu
 
 On 2026-12-27, the GitHub ruleset API reported that the active
 [Main branch review and checks](https://github.com/austinperrin/scaffolding/settings/rules/26913767)
-ruleset targets `main` and requires the three checks in the
-[settings checklist](repository-settings.md#required-pull-request-checks), with
-no retired macOS check. This inspects configuration, not merge blocking.
+ruleset targets `main` and required the two former platform-suffixed repository
+checks and the title check, with no retired macOS check. This inspects
+configuration, not merge blocking. For the current names, see the
+[settings checklist](repository-settings.md#required-pull-request-checks).
 
 A [2026-12-05 title workflow run](https://github.com/austinperrin/scaffolding/actions/runs/47584018448)
 succeeded using `pull_request`. This does not establish the invalid-title or fork cases.
@@ -26,6 +27,7 @@ are not evidence that later workflow changes or live settings were verified.
 Complete these cases against the target repository and record the date, commit,
 results, and links to evidence:
 
+- After the renamed repository checks pass on a PR, update the live ruleset to require their new names and verify merge blocking.
 - Verify valid and invalid PR title edits and fork behavior with the current `pull_request` title workflow.
 - Verify PR concurrency cancels superseded repository-check runs without cancelling push runs.
 - Inspect the first applicable Dependabot update PR and its required checks.

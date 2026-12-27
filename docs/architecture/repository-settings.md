@@ -46,12 +46,13 @@ Workflow behavior, commands, and limitations belong to the
 
 Select check names from actual runs and compare them with this list before making
 them required. Use the GitHub Actions check source when the platform offers that
-restriction. Keep this list aligned when job names or runner labels change.
+restriction. Keep this list aligned when job names change. Update required checks only after
+confirming the replacement checks exist and pass on the intended pull request.
 
 | Check name | Workflow | Purpose |
 | :--- | :--- | :--- |
-| `Repository checks (ubuntu-24.04)` | [Repository Checks](../../.github/workflows/repo-lint.yml) | Core checks and regression tests on Linux |
-| `External checks (Linux)` | [Repository Checks](../../.github/workflows/repo-lint.yml) | Pinned tools, real-tool fixtures, and external checks |
+| `Repository checks` | [Repository Checks](../../.github/workflows/repo-lint.yml) | Core checks and regression tests on Linux |
+| `External checks` | [Repository Checks](../../.github/workflows/repo-lint.yml) | Pinned tools, real-tool fixtures, and external checks |
 | `Validate Conventional Commit PR title` | [Pull Request Title](../../.github/workflows/pr-title.yml) | Conventional PR title validation |
 
 - [ ] Make the verified PR checks required for the protected default branch.

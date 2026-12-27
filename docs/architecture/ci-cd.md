@@ -33,7 +33,7 @@ those integration tests execute with the pinned tools.
 
 ### External-Check Job
 
-`External checks (Linux)` uses `ubuntu-24.04` with the same read-only token and a
+`External checks` uses `ubuntu-24.04` with the same read-only token and a
 15-minute timeout. It checks out full history, installs the pinned executables into
 `RUNNER_TEMP`, prepares the Google cache, reruns the core suite with the real tools,
 and invokes all four external check wrappers. The final checkout-cleanliness step
@@ -118,7 +118,7 @@ live run and its checkout commit before claiming operational coverage.
 
 `Scheduled credential scan` is a maintenance check, not a pull request check;
 do not add it to required PR status checks. Main pushes and PRs already receive
-credential scanning through `External checks (Linux)`. Handling findings follows
+credential scanning through `External checks`. Handling findings follows
 the [security policy](../../SECURITY.md); scheduled scanning does not rotate or
 revoke credentials.
 
