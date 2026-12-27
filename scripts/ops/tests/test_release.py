@@ -10,7 +10,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[3]
-JOBS = ['Repository checks (ubuntu-24.04)', 'External checks (Linux)']
+JOBS = ['Repository checks', 'External checks']
 
 
 class ReleaseTests(unittest.TestCase):

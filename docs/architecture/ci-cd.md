@@ -15,7 +15,8 @@ core suite on `ubuntu-24.04`. It runs for pull requests against
 any base branch, pushes to `main`, and manual dispatch where GitHub permits it.
 Unfiltered pull request bases support topic branches without adding
 branch-specific names. There are no path filters that could leave a
-required check waiting after an unrelated file change.
+required check waiting after an unrelated file change. A per-PR concurrency group
+cancels superseded runs; push and manual runs retain separate groups.
 
 Each job has a 15-minute timeout and runs on a fresh hosted runner. The workflow
 uses `contents: read` permissions and a pinned checkout action with persisted
@@ -32,7 +33,7 @@ those integration tests execute with the pinned tools.
 
 ### External-Check Job
 
-`External checks (Linux)` uses `ubuntu-24.04` with the same read-only token and a
+`External checks` uses `ubuntu-24.04` with the same read-only token and a
 15-minute timeout. It checks out full history, installs the pinned executables into
 `RUNNER_TEMP`, prepares the Google cache, reruns the core suite with the real tools,
 and invokes all four external check wrappers. The final checkout-cleanliness step
@@ -40,7 +41,7 @@ permits ignored tool caches while rejecting ordinary source changes.
 
 Full history supports the documented Gitleaks scan scope. This job does not upload
 scan reports, publish packages, or require project secrets. It is defined for the
-same events as the core matrix. Separate scheduled scanning and PR-title
+same events as the core job. Separate scheduled scanning and PR-title
 workflows are described below. Verify execution in each target repository.
 
 ### Checkout Dependency Evaluation
@@ -117,7 +118,7 @@ live run and its checkout commit before claiming operational coverage.
 
 `Scheduled credential scan` is a maintenance check, not a pull request check;
 do not add it to required PR status checks. Main pushes and PRs already receive
-credential scanning through `External checks (Linux)`. Handling findings follows
+credential scanning through `External checks`. Handling findings follows
 the [security policy](../../SECURITY.md); scheduled scanning does not rotate or
 revoke credentials.
 

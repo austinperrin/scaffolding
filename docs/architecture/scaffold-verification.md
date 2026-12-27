@@ -1,12 +1,43 @@
-# Phase 6 Verification Record
+# Scaffold Verification Record
 
-[Docs](../README.md) > [Architecture](README.md) > Phase 6 Verification
+[Docs](../README.md) > [Architecture](README.md) > Scaffold Verification
 
-This record contains verification evidence for `austinperrin/scaffolding` from
+This record retains historical and current verification evidence for `austinperrin/scaffolding` from
 the initial review on 2026-11-09 and follow-up observations through 2026-11-17.
 The initial review was performed with the repository owner's authorization. The
 [settings checklist](repository-settings.md) defines the controls to verify;
 the [roadmap](../roadmap/milestone-0-repository-scaffolding.md) owns phase status.
+
+## Current Verification
+
+On 2026-12-27, the GitHub ruleset API reported that the active
+[Main branch review and checks](https://github.com/austinperrin/scaffolding/settings/rules/26913767)
+ruleset targets `main` and required the two former platform-suffixed repository
+checks and the title check, with no retired macOS check. This inspects
+configuration, not merge blocking. For the current names, see the
+[settings checklist](repository-settings.md#required-pull-request-checks).
+
+Later on 2026-12-27, the two renamed checks passed in a [PR run](https://github.com/austinperrin/scaffolding/actions/runs/52181285454).
+The active ruleset was updated to require `Repository checks` and `External checks`;
+a follow-up API inspection confirmed the other rules and check integrations were
+unchanged. Verify merge blocking for missing or failed replacement checks separately.
+
+A [2026-12-05 title workflow run](https://github.com/austinperrin/scaffolding/actions/runs/47584018448)
+succeeded using `pull_request`. This does not establish the invalid-title or fork cases.
+
+## Current Verification Follow-ups
+
+The historical results below describe the configurations tested at the time. They
+are not evidence that later workflow changes or live settings were verified.
+Complete these cases against the target repository and record the date, commit,
+results, and links to evidence:
+
+- Verify merge blocking when a renamed required check is missing or fails.
+- Verify valid and invalid PR title edits and fork behavior with the current `pull_request` title workflow.
+- Verify PR concurrency cancels superseded repository-check runs without cancelling push runs.
+- Inspect the first applicable Dependabot update PR and its required checks.
+
+## Historical Phase 6 Evidence
 
 ## Target and Review Policy
 
@@ -17,11 +48,8 @@ Its verified configuration requires:
 
 - Pull requests and resolution of review conversations.
 - Four checks at the time of review, from the GitHub Actions integration, with
-  the branch up to date before merging. The current
-  [settings checklist](repository-settings.md#required-pull-request-checks) lists
-  three checks after the Linux-only workflow change. Remove the obsolete macOS
-  requirement from the live ruleset before merging that change, then verify the
-  three remaining checks on its pull request.
+  the branch up to date before merging. See current verification above for the
+  later Linux-only configuration.
 - Protection against branch deletion and force pushes, with no bypass actors.
 - Squash merging as the only allowed merge method.
 
