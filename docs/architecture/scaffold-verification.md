@@ -17,6 +17,11 @@ checks and the title check, with no retired macOS check. This inspects
 configuration, not merge blocking. For the current names, see the
 [settings checklist](repository-settings.md#required-pull-request-checks).
 
+Later on 2026-12-27, the two renamed checks passed in a [PR run](https://github.com/austinperrin/scaffolding/actions/runs/52181285454).
+The active ruleset was updated to require `Repository checks` and `External checks`;
+a follow-up API inspection confirmed the other rules and check integrations were
+unchanged. Verify merge blocking for missing or failed replacement checks separately.
+
 A [2026-12-05 title workflow run](https://github.com/austinperrin/scaffolding/actions/runs/47584018448)
 succeeded using `pull_request`. This does not establish the invalid-title or fork cases.
 
@@ -27,7 +32,7 @@ are not evidence that later workflow changes or live settings were verified.
 Complete these cases against the target repository and record the date, commit,
 results, and links to evidence:
 
-- After the renamed repository checks pass on a PR, update the live ruleset to require their new names and verify merge blocking.
+- Verify merge blocking when a renamed required check is missing or fails.
 - Verify valid and invalid PR title edits and fork behavior with the current `pull_request` title workflow.
 - Verify PR concurrency cancels superseded repository-check runs without cancelling push runs.
 - Inspect the first applicable Dependabot update PR and its required checks.
